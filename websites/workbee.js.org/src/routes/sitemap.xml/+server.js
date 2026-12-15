@@ -1,3 +1,5 @@
+import { externalLinkPath } from "../+layout.svelte";
+
 const pages = Object.keys(import.meta.glob("/src/routes/**/+page.{md,svelte}"));
 
 export const prerender = true;
@@ -9,8 +11,8 @@ export const GET = async ({ url }) => {
 			(path) =>
 				path.replace("/src/routes", "").replace(/\/\+page\.\w+$/, "") || "/",
 		)
-		// /search needs a query
-		.filter((path) => path !== "/search")
+		// /search needs a query; /r/external needs a url and is noindex
+		.filter((path) => path !== "/search" && path !== externalLinkPath)
 		.sort();
 
 	const urls = paths

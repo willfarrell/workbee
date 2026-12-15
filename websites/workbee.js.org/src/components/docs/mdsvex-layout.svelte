@@ -1,3 +1,7 @@
+<script module>
+export { default as a } from "@willfarrell-ds/svelte/elements/a.svelte";
+</script>
+
 <script>
 import H1 from "@willfarrell-ds/svelte/components/Heading1.svelte";
 import LayoutAside from "@willfarrell-ds/svelte/components/LayoutAside.svelte";
